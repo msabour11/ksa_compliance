@@ -938,7 +938,10 @@ class Einvoice:
         )
         rounding_adjustment = 0
         if self.sales_invoice_doc.doctype != 'Payment Entry':
-            rounding_adjustment = self.sales_invoice_doc.rounding_adjustment
+            rounding_adjustment = flt(self.sales_invoice_doc.rounding_adjustment)
+            # The other amounts are reported unsigned, so the adjustment of a credit note has to be flipped with them
+            if flt(self.sales_invoice_doc.grand_total) < 0:
+                rounding_adjustment = -rounding_adjustment
 
         self.result['invoice']['payable_amount'] = self.result['invoice']['grand_total'] + rounding_adjustment
         self.result['invoice']['rounding_adjustment'] = rounding_adjustment
