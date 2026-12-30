@@ -13,6 +13,7 @@ to a section with the version name.
 * Report a default reason for credit/debit notes without one (BR-KSA-17)
 * Fix hidden reference fields that blocked saving bank payment entries on ERPNext v16
 * Fix crash on prepayments of customers without an address
+* Fix ZATCA Integration Details ignoring company and dates when filtered by status
 
 ## 0.64.0
 

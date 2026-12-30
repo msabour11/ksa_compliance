@@ -81,9 +81,7 @@ def get_zatca_integration_details_data(filters):
                 AND zi.is_latest = 1
                 AND (
                 (%(integration_status_filter)s = 'All' AND IFNULL(zi.integration_status, 'N/A') IN ('N/A', 'Ready For Batch', 'Resend', 'Corrected', 'Accepted with warnings', 'Accepted', 'Rejected', 'Clearance switched off', 'Duplicate'))
-                ) OR
-                (
-                (%(integration_status_filter)s != 'All' AND zi.integration_status = %(integration_status_filter)s)
+                OR (%(integration_status_filter)s != 'All' AND zi.integration_status = %(integration_status_filter)s)
                 )
             """
 
