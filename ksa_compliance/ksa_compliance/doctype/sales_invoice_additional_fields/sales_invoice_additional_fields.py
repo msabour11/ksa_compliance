@@ -402,6 +402,7 @@ class SalesInvoiceAdditionalFields(Document):
     ):
         self.buyer_vat_registration_number = customer.get('custom_vat_registration_number')
         _is_b2b_customer = invoice_type == 'Standard'
+        address_name = None
 
         if invoice.doctype == 'Payment Entry':
             # Payment Entry: retain existing Customer-master address lookup

@@ -12,6 +12,7 @@ to a section with the version name.
 * Fix payable amount of credit notes with a rounded total
 * Report a default reason for credit/debit notes without one (BR-KSA-17)
 * Fix hidden reference fields that blocked saving bank payment entries on ERPNext v16
+* Fix crash on prepayments of customers without an address
 
 ## 0.64.0
 
