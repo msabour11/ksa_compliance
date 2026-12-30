@@ -101,6 +101,10 @@ class Einvoice:
                     xml_name='instruction_note',
                     parent='invoice',
                 )
+                # BR-KSA-17: credit/debit notes must carry a reason. POS apps (e.g. pos_next) create returns
+                # without custom_return_reason, so fall back to a default instead of getting rejected.
+                if not (self.sales_invoice_doc.get('custom_return_reason') or '').strip():
+                    self.set_value('invoice', 'instruction_note', 'Return of goods')
             else:
                 self.set_value('invoice', 'instruction_note', 'Return of goods')
 

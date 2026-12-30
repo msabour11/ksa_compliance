@@ -17,3 +17,13 @@ class TestCreditNotes(ZatcaTestCase):
                 xml = InvoiceXml(build_invoice_xml(invoice))
                 self.assertEqual(xml.bt115_payable_amount, booked(invoice.rounded_total))
         self.assertEqual(len(adjustments), 4, 'Expected invoices and credit notes rounded both up and down')
+
+    def test_reason_is_always_reported(self):
+        """BR-KSA-17"""
+        scenario = next(scenario for scenario in SCENARIOS if scenario.is_return)
+        for reason, expected in ((None, 'Return of goods'), ('  ', 'Return of goods'), ('Damaged', 'Damaged')):
+            with self.subTest(reason=reason):
+                invoice = make_invoice(scenario, self.tax_templates)
+                invoice.custom_return_reason = reason
+                invoice.save()
+                self.assertEqual(InvoiceXml(build_invoice_xml(invoice)).instruction_note, expected)
