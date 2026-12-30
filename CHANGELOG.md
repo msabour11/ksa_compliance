@@ -8,6 +8,8 @@ to a section with the version name.
 
 ## Unreleased Changes
 
+* Fix rejection of invoices with tax-inclusive prices (BR-CO-11), and report the exact invoice discount
+
 ## 0.64.0
 
 Contributed by [Ateeq Raheman](https://github.com/Ateeq-Raheman)
