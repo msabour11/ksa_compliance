@@ -11,6 +11,7 @@ to a section with the version name.
 * Fix rejection of invoices with tax-inclusive prices (BR-CO-11), and report the exact invoice discount
 * Fix payable amount of credit notes with a rounded total
 * Report a default reason for credit/debit notes without one (BR-KSA-17)
+* Fix hidden reference fields that blocked saving bank payment entries on ERPNext v16
 
 ## 0.64.0
 
