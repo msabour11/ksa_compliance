@@ -215,7 +215,7 @@ class SalesInvoiceAdditionalFields(Document):
         self.invoice_counter = pre_invoice_counter + 1
         self.previous_invoice_hash = pre_invoice_hash
 
-        einvoice = Einvoice(sales_invoice_additional_fields_doc=self, invoice_type=invoice_type)
+        einvoice = get_einvoice_class()(sales_invoice_additional_fields_doc=self, invoice_type=invoice_type)
         for correction in einvoice.tax_corrections:
             correction_doc = cast(
                 SalesInvoiceAdditionalFieldsTaxSubtotalCorrection,
@@ -709,6 +709,13 @@ def _get_integration_status(code: int) -> ZatcaIntegrationStatus:
         return 'Accepted'
     else:
         return 'Resend'
+
+
+def get_einvoice_class() -> type[Einvoice]:
+    """An app can describe its invoices in more detail, e.g. prepaid amounts, with a subclass of Einvoice named in its
+    `zatca_einvoice_class` hook."""
+    paths = frappe.get_hooks('zatca_einvoice_class')
+    return frappe.get_attr(paths[-1]) if paths else Einvoice
 
 
 def _submit_additional_fields(doc: SalesInvoiceAdditionalFields):

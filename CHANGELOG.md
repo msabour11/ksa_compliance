@@ -14,6 +14,7 @@ to a section with the version name.
 * Fix hidden reference fields that blocked saving bank payment entries on ERPNext v16
 * Fix crash on prepayments of customers without an address
 * Fix ZATCA Integration Details ignoring company and dates when filtered by status
+* Add the `zatca_einvoice_class` hook, so that another app can describe its invoices in more detail
 
 ## 0.64.0
 
